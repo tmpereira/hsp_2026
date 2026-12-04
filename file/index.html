@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -34,10 +34,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1370,7 +1370,7 @@ fazer <code>r.reshape(dx, dy, -1)</code>.</p>
 <hr />
 <h2 id="funcoes-de-uso-direto-api-publica">Funções de uso direto (API pública)<a class="headerlink" href="#funcoes-de-uso-direto-api-publica" title="Permanent link">&para;</a></h2>
 <h3 id="fsmarq-ler-arquivo-perkin-elmer-spotlight"><code>fsm(arq)</code> — Ler arquivo Perkin Elmer Spotlight<a class="headerlink" href="#fsmarq-ler-arquivo-perkin-elmer-spotlight" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">&#39;minha_amostra.fsm&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">'minha_amostra.fsm'</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>O que faz passo a passo:</strong></p>
 <ol>
@@ -1415,17 +1415,17 @@ A = -\log_{10}\!\left(\frac{T}{100}\right)
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hsp_2026.file</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">file</span>
 <a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hsp_2026.sh</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">sh</span>
 <a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
-<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">&#39;tecido_higido.fsm&#39;</span><span class="p">)</span>
-<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;r&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>     <span class="c1"># ex.: (3600, 426) → 3600 pixels, 426 pontos</span>
-<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;wn&#39;</span><span class="p">][[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span> <span class="c1"># ex.: [899.5, 1799.8] → intervalo espectral</span>
-<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;dx&#39;</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;dy&#39;</span><span class="p">])</span>  <span class="c1"># ex.: 60 60 → imagem 60×60 pixels</span>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">'tecido_higido.fsm'</span><span class="p">)</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'r'</span><span class="p">]</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>     <span class="c1"># ex.: (3600, 426) → 3600 pixels, 426 pontos</span>
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'wn'</span><span class="p">][[</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">]])</span> <span class="c1"># ex.: [899.5, 1799.8] → intervalo espectral</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'dx'</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s1">'dy'</span><span class="p">])</span>  <span class="c1"># ex.: 60 60 → imagem 60×60 pixels</span>
 <a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a>
 <a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="c1"># Visualiza a intensidade em 1650 cm⁻¹ (banda de proteínas - Amida I)</span>
 <a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="n">sh</span><span class="o">.</span><span class="n">intt</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="mi">1650</span><span class="p">)</span>
 </code></pre></div>
 <hr />
 <h3 id="get_fsm_filespath-listar-arquivos-fsm-em-um-diretorio"><code>get_fsm_files(path)</code> — Listar arquivos FSM em um diretório<a class="headerlink" href="#get_fsm_filespath-listar-arquivos-fsm-em-um-diretorio" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">lista</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">get_fsm_files</span><span class="p">(</span><span class="s1">&#39;/dados/experimento_01/&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a><span class="n">lista</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">get_fsm_files</span><span class="p">(</span><span class="s1">'/dados/experimento_01/'</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>O que faz:</strong></p>
 <p>Varre o diretório <code>path</code> e retorna uma lista com o caminho completo de
@@ -1442,7 +1442,7 @@ absolutos quando possível.</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hsp_2026.file</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">file</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hsp_2026.prep</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">prep</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">arquivos</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">get_fsm_files</span><span class="p">(</span><span class="s1">&#39;/dados/experimento_01/&#39;</span><span class="p">)</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="n">arquivos</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">get_fsm_files</span><span class="p">(</span><span class="s1">'/dados/experimento_01/'</span><span class="p">)</span>
 <a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a><span class="k">for</span> <span class="n">arq</span> <span class="ow">in</span> <span class="n">arquivos</span><span class="p">:</span>
 <a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="n">arq</span><span class="p">)</span>
 <a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>    <span class="n">data</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">1800</span><span class="p">)</span>  <span class="c1"># corta a região fingerprint</span>
@@ -1450,7 +1450,7 @@ absolutos quando possível.</p>
 </code></pre></div>
 <hr />
 <h3 id="agepath-ler-mosaico-agilent-dmd-dmt"><code>age(path)</code> — Ler mosaico Agilent (<code>.dmd</code> + <code>.dmt</code>)<a class="headerlink" href="#agepath-ler-mosaico-agilent-dmd-dmt" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">age</span><span class="p">(</span><span class="s1">&#39;/dados/mosaico_tecido/&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">age</span><span class="p">(</span><span class="s1">'/dados/mosaico_tecido/'</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>O que faz passo a passo:</strong></p>
 <p>O microscópio Agilent divide a imagem em <strong>pedaços menores chamados tiles</strong>,
@@ -1483,12 +1483,12 @@ número de onda inicial e o passo espectral).</p>
 </li>
 </ol>
 <p><strong>Exemplo de uso:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">age</span><span class="p">(</span><span class="s1">&#39;/dados/agilent/amostra_001/&#39;</span><span class="p">)</span>
-<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;dx&#39;</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;dy&#39;</span><span class="p">])</span>   <span class="c1"># ex.: 160 128 → imagem de 160×128 pixels</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">age</span><span class="p">(</span><span class="s1">'/dados/agilent/amostra_001/'</span><span class="p">)</span>
+<a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nb">print</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'dx'</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s1">'dy'</span><span class="p">])</span>   <span class="c1"># ex.: 160 128 → imagem de 160×128 pixels</span>
 </code></pre></div>
 <hr />
 <h3 id="npz_savearq-data-salvar-em-formato-numpy"><code>npz_save(arq, data)</code> — Salvar em formato NumPy<a class="headerlink" href="#npz_savearq-data-salvar-em-formato-numpy" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">file</span><span class="o">.</span><span class="n">npz_save</span><span class="p">(</span><span class="s1">&#39;amostra_processada&#39;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="n">file</span><span class="o">.</span><span class="n">npz_save</span><span class="p">(</span><span class="s1">'amostra_processada'</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>
 <a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="c1"># cria o arquivo: amostra_processada.npz</span>
 </code></pre></div>
 <p><strong>O que faz:</strong></p>
@@ -1503,7 +1503,7 @@ um único arquivo <code>.npz</code>, que é o formato de arquivo comprimido do N
 </ul>
 <hr />
 <h3 id="npz_loadarq-carregar-formato-numpy"><code>npz_load(arq)</code> — Carregar formato NumPy<a class="headerlink" href="#npz_loadarq-carregar-formato-numpy" title="Permanent link">&para;</a></h3>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">npz_load</span><span class="p">(</span><span class="s1">&#39;amostra_processada.npz&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">npz_load</span><span class="p">(</span><span class="s1">'amostra_processada.npz'</span><span class="p">)</span>
 </code></pre></div>
 <p><strong>O que faz:</strong></p>
 <p>Carrega um arquivo <code>.npz</code> previamente salvo por <code>npz_save</code> e reconstrói
@@ -1514,15 +1514,15 @@ segurança desabilita o carregamento de objetos Python arbitrários por
 padrão.</p>
 <p><strong>Fluxo de trabalho recomendado:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="c1"># ── Sessão 1: processamento pesado ──────────────────────</span>
-<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">&#39;tecido.fsm&#39;</span><span class="p">)</span>          <span class="c1"># abre arquivo binário</span>
+<a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">'tecido.fsm'</span><span class="p">)</span>          <span class="c1"># abre arquivo binário</span>
 <a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="n">data</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">1800</span><span class="p">)</span>       <span class="c1"># pré-processa</span>
 <a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="n">data</span> <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">snv</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 <a id="__codelineno-9-5" name="__codelineno-9-5" href="#__codelineno-9-5"></a><span class="n">emsc_model</span> <span class="o">=</span> <span class="n">emsc</span><span class="o">.</span><span class="n">create_model</span><span class="p">(</span><span class="o">...</span><span class="p">)</span>
 <a id="__codelineno-9-6" name="__codelineno-9-6" href="#__codelineno-9-6"></a><span class="n">data</span> <span class="o">=</span> <span class="n">emsc</span><span class="o">.</span><span class="n">emsc_fit</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">emsc_model</span><span class="p">)</span>
-<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">file</span><span class="o">.</span><span class="n">npz_save</span><span class="p">(</span><span class="s1">&#39;tecido_processado&#39;</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>  <span class="c1"># salva estado processado</span>
+<a id="__codelineno-9-7" name="__codelineno-9-7" href="#__codelineno-9-7"></a><span class="n">file</span><span class="o">.</span><span class="n">npz_save</span><span class="p">(</span><span class="s1">'tecido_processado'</span><span class="p">,</span> <span class="n">data</span><span class="p">)</span>  <span class="c1"># salva estado processado</span>
 <a id="__codelineno-9-8" name="__codelineno-9-8" href="#__codelineno-9-8"></a>
 <a id="__codelineno-9-9" name="__codelineno-9-9" href="#__codelineno-9-9"></a><span class="c1"># ── Sessão 2: análise rápida ─────────────────────────────</span>
-<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">npz_load</span><span class="p">(</span><span class="s1">&#39;tecido_processado.npz&#39;</span><span class="p">)</span>  <span class="c1"># carrega em &lt; 1 segundo</span>
+<a id="__codelineno-9-10" name="__codelineno-9-10" href="#__codelineno-9-10"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">npz_load</span><span class="p">(</span><span class="s1">'tecido_processado.npz'</span><span class="p">)</span>  <span class="c1"># carrega em &lt; 1 segundo</span>
 <a id="__codelineno-9-11" name="__codelineno-9-11" href="#__codelineno-9-11"></a><span class="n">sh</span><span class="o">.</span><span class="n">pc</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>   <span class="c1"># já pode ir direto para a análise</span>
 </code></pre></div>
 <hr />
@@ -1624,7 +1624,7 @@ ignorados.</p>
 <p>O fluxo é:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a>Abre arquivo
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a>    │
-<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    ├── Valida assinatura &#39;PEPE&#39;
+<a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a>    ├── Valida assinatura 'PEPE'
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>    │
 <a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a>    └── Loop pelos blocos:
 <a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>            │
@@ -1711,10 +1711,10 @@ dicionário hsp.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       

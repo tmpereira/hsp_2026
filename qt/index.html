@@ -26,7 +26,7 @@
       
       
       <link rel="icon" href="../assets/images/favicon.png">
-      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.8.2">
     
     
       
@@ -34,10 +34,10 @@
       
     
     
-      <link rel="stylesheet" href="../assets/stylesheets/main.484c7ddc.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/main.57a0d79d.min.css">
       
         
-        <link rel="stylesheet" href="../assets/stylesheets/palette.ab4e12ef.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/palette.fb2fffe2.min.css">
       
       
 
@@ -1325,12 +1325,12 @@ algoritmos de K-Means, PCA e EMSC, pois representam uma classe espúria
 <strong>original</strong> ainda estão presentes. Isso é essencial para reconstruir
 a imagem 2D depois da análise:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="c1"># Pixels originais: dx × dy = 100 × 100 = 10.000</span>
-<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Após filtros: data[&#39;r&#39;].shape[0] == 8.500</span>
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="c1"># Após filtros: data['r'].shape[0] == 8.500</span>
 <a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>
 <a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="c1"># Para visualizar a imagem corretamente:</span>
-<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">dplot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;dx&#39;</span><span class="p">]</span> <span class="o">*</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;dy&#39;</span><span class="p">])</span>   <span class="c1"># grid com zeros no fundo</span>
-<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">dplot</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;sel&#39;</span><span class="p">]]</span> <span class="o">=</span> <span class="n">valores_calculados</span>      <span class="c1"># preenche apenas os pixels válidos</span>
-<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">dplot</span> <span class="o">=</span> <span class="n">dplot</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">&#39;dx&#39;</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s1">&#39;dy&#39;</span><span class="p">])</span> <span class="c1"># reconstrói a grade 2D</span>
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a><span class="n">dplot</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'dx'</span><span class="p">]</span> <span class="o">*</span> <span class="n">data</span><span class="p">[</span><span class="s1">'dy'</span><span class="p">])</span>   <span class="c1"># grid com zeros no fundo</span>
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a><span class="n">dplot</span><span class="p">[</span><span class="n">data</span><span class="p">[</span><span class="s1">'sel'</span><span class="p">]]</span> <span class="o">=</span> <span class="n">valores_calculados</span>      <span class="c1"># preenche apenas os pixels válidos</span>
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a><span class="n">dplot</span> <span class="o">=</span> <span class="n">dplot</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="n">data</span><span class="p">[</span><span class="s1">'dx'</span><span class="p">],</span> <span class="n">data</span><span class="p">[</span><span class="s1">'dy'</span><span class="p">])</span> <span class="c1"># reconstrói a grade 2D</span>
 </code></pre></div>
 <p>Todas as funções de visualização em <code>sh.py</code> fazem esse processo
 automaticamente.</p>
@@ -1368,7 +1368,7 @@ que absorve naquela faixa. Na região fingerprint (900–1800 cm⁻¹):
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="n">rg</span><span class="o">.</span><span class="n">area</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">1800</span><span class="p">)</span>
 <a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="c1"># O histograma mostrará (tipicamente) um pico estreito próximo de zero</span>
 <a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a><span class="c1"># (fundo/bolhas) e uma distribuição mais larga (amostra).</span>
-<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Escolha &#39;a&#39; logo após o primeiro pico e &#39;b&#39; na cauda direita.</span>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a><span class="c1"># Escolha 'a' logo após o primeiro pico e 'b' na cauda direita.</span>
 </code></pre></div>
 <p><strong>Saída no terminal:</strong></p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a> teste de qualidade usando a área
@@ -1562,7 +1562,7 @@ por não exigir nenhum parâmetro manual.</p>
 <a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hsp_2026.qt</span><span class="w">   </span><span class="k">as</span><span class="w"> </span><span class="nn">qt</span>
 <a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="kn">import</span><span class="w"> </span><span class="nn">hsp_2026.sh</span><span class="w">   </span><span class="k">as</span><span class="w"> </span><span class="nn">sh</span>
 <a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a>
-<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">&#39;tecido.fsm&#39;</span><span class="p">)</span>
+<a id="__codelineno-12-5" name="__codelineno-12-5" href="#__codelineno-12-5"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">'tecido.fsm'</span><span class="p">)</span>
 <a id="__codelineno-12-6" name="__codelineno-12-6" href="#__codelineno-12-6"></a>
 <a id="__codelineno-12-7" name="__codelineno-12-7" href="#__codelineno-12-7"></a><span class="c1"># Antes: visualiza a imagem com todos os pixels (incluindo fundo)</span>
 <a id="__codelineno-12-8" name="__codelineno-12-8" href="#__codelineno-12-8"></a><span class="n">sh</span><span class="o">.</span><span class="n">intt</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="mi">1650</span><span class="p">)</span>
@@ -1594,7 +1594,7 @@ precisa de qualidade do que a área integrada bruta porque:</p>
    mais nítida do que na área bruta, facilitando o Otsu</li>
 </ol>
 <p><strong>Fluxo completo com EMSC:</strong></p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">data</span>  <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">&#39;tecido.fsm&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-14-1" name="__codelineno-14-1" href="#__codelineno-14-1"></a><span class="n">data</span>  <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">'tecido.fsm'</span><span class="p">)</span>
 <a id="__codelineno-14-2" name="__codelineno-14-2" href="#__codelineno-14-2"></a><span class="n">data</span>  <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">cut</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="mi">900</span><span class="p">,</span> <span class="mi">1800</span><span class="p">)</span>
 <a id="__codelineno-14-3" name="__codelineno-14-3" href="#__codelineno-14-3"></a><span class="n">data</span>  <span class="o">=</span> <span class="n">prep</span><span class="o">.</span><span class="n">snv</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
 <a id="__codelineno-14-4" name="__codelineno-14-4" href="#__codelineno-14-4"></a>
@@ -1662,7 +1662,7 @@ precisa de qualidade do que a área integrada bruta porque:</p>
 <h2 id="ordem-recomendada-no-pipeline">Ordem recomendada no pipeline<a class="headerlink" href="#ordem-recomendada-no-pipeline" title="Permanent link">&para;</a></h2>
 <p>O controle de qualidade deve ser feito <strong>antes</strong> do pré-processamento
 principal, para não desperdiçar tempo processando pixels ruins:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">&#39;tecido.fsm&#39;</span><span class="p">)</span>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-15-1" name="__codelineno-15-1" href="#__codelineno-15-1"></a><span class="n">data</span> <span class="o">=</span> <span class="n">file</span><span class="o">.</span><span class="n">fsm</span><span class="p">(</span><span class="s1">'tecido.fsm'</span><span class="p">)</span>
 <a id="__codelineno-15-2" name="__codelineno-15-2" href="#__codelineno-15-2"></a>
 <a id="__codelineno-15-3" name="__codelineno-15-3" href="#__codelineno-15-3"></a><span class="c1"># ── 1. Controle de qualidade ─────────────────────────────────────────────</span>
 <a id="__codelineno-15-4" name="__codelineno-15-4" href="#__codelineno-15-4"></a><span class="n">data</span> <span class="o">=</span> <span class="n">qt</span><span class="o">.</span><span class="n">otsu_area</span><span class="p">(</span><span class="n">data</span><span class="p">,</span> <span class="n">ini1</span><span class="o">=</span><span class="mi">900</span><span class="p">,</span> <span class="n">fim1</span><span class="o">=</span><span class="mi">1800</span><span class="p">)</span>
@@ -1749,10 +1749,10 @@ como um segundo estágio de limpeza mais refinado.</p>
     
       
       
-      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tooltips"], "search": "../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": {"provider": "mike"}}</script>
+      <script id="__config" type="application/json">{"annotate": null, "base": "..", "features": ["navigation.tabs", "navigation.sections", "navigation.top", "navigation.indexes", "toc.integrate", "search.highlight", "search.suggest", "content.code.copy", "content.tooltips"], "search": "../assets/javascripts/workers/search.a7633da7.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado para \u00e1rea de transfer\u00eancia", "clipboard.copy": "Copiar para \u00e1rea de transfer\u00eancia", "search.result.more.one": "Mais 1 nesta p\u00e1gina", "search.result.more.other": "Mais # nesta p\u00e1gina", "search.result.none": "Nenhum resultado encontrado", "search.result.one": "1 resultado encontrado", "search.result.other": "# resultados encontrados", "search.result.placeholder": "Digite para iniciar a busca", "search.result.term.missing": "Ausente", "select.version": "Selecione a vers\u00e3o"}, "version": {"provider": "mike"}}</script>
     
     
-      <script src="../assets/javascripts/bundle.79ae519e.min.js"></script>
+      <script src="../assets/javascripts/bundle.a5f9d56c.min.js"></script>
       
         <script src="../javascripts/mathjax.js"></script>
       
