@@ -27,6 +27,31 @@ Funções públicas:
 '''
 
 
+def _threshold_otsu(x, nbins=256):
+    '''
+    Limiar de Otsu em numpy puro (mesmo algoritmo de
+    skimage.filters.threshold_otsu), para nao depender do scikit-image.
+    Maximiza a variancia entre classes do histograma de x.
+    '''
+    import numpy as np
+    x = np.asarray(x, dtype=float).ravel()
+    x = x[np.isfinite(x)]
+    if x.size == 0:
+        raise ValueError('Otsu: nenhum valor finito para calcular o limiar')
+    if x.min() == x.max():
+        return x.min()
+    hist, edges = np.histogram(x, bins=nbins)
+    centers = (edges[:-1] + edges[1:]) / 2.0
+    hist = hist.astype(float)
+    w1 = np.cumsum(hist)
+    w2 = np.cumsum(hist[::-1])[::-1]
+    with np.errstate(divide='ignore', invalid='ignore'):
+        m1 = np.cumsum(hist * centers) / w1
+        m2 = (np.cumsum((hist * centers)[::-1]) / w2[::-1])[::-1]
+    var12 = w1[:-1] * w2[1:] * (m1[:-1] - m2[1:]) ** 2
+    return centers[np.nanargmax(var12)]
+
+
 def area(data, ini, fim, a, b):
     '''
     Remove pixels cujo espectro tem área integrada fora do intervalo [a, b]
@@ -266,7 +291,6 @@ def otsu_area(data, ini1, fim1, k=1):
         'sel' — máscara atualizada
     '''
     import numpy as np
-    from skimage import filters
 
     oldnspc = data['r'].shape[0]
 
@@ -279,8 +303,8 @@ def otsu_area(data, ini1, fim1, k=1):
     area  = alpha
 
     # Calcula o limiar de Otsu e aplica o fator k
-    val = k * filters.threshold_otsu(area)
-    print('\nlimiar de corte do Otsu foi ', k * val, '\n')
+    val = k * _threshold_otsu(area)
+    print('\nlimiar de corte do Otsu foi ', val, '\n')
 
     # Mantém apenas pixels acima do limiar (pertencentes à amostra)
     sel = area > float(val)
@@ -315,11 +339,10 @@ def otsu_emsc(data):
         'r'   — espectros que passaram o limiar Otsu
         'sel' — máscara atualizada
     '''
-    from skimage import filters
 
     # Extrai o coeficiente a₀ (índice 0) de todos os espectros
     d   = data['EMSC_coeff'][:, 0]
-    ver = filters.threshold_otsu(d)   # limiar automático de Otsu
+    ver = _threshold_otsu(d)   # limiar automático de Otsu
 
     print('limiar definido pelo Otsu para a0 foi ', ver)
 

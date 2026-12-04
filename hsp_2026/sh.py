@@ -67,6 +67,40 @@ def intt(datta, b):
 
     l = 'imagem da intensidade ' + str(b) + ' cm-1 \n ' + str(datta['filename'])[:-4]
     plt.title(l)
+
+    # clique num pixel -> mostra o espectro daquele pixel numa segunda figura
+    fig = plt.gcf()
+    ax  = plt.gca()
+    dx, dy = int(datta['dx']), int(datta['dy'])
+    sel_all = np.asarray(datta['sel'], dtype=bool)
+    # mapeia indice do pixel na grade -> linha correspondente em datta['r']
+    idx_map = np.full(dx * dy, -1)
+    idx_map[sel_all] = np.arange(sel_all.sum())
+
+    def _on_click(event):
+        if event.inaxes is not ax or event.xdata is None:
+            return
+        col = int(event.xdata)
+        lin = int(event.ydata)
+        if not (0 <= lin < dx and 0 <= col < dy):
+            return
+        k = idx_map[lin * dy + col]
+        if k < 0:
+            print('pixel (%d, %d) removido (sel = False)' % (lin, col))
+            return
+        f2 = plt.figure('espectro do pixel')
+        f2.clf()
+        a2 = f2.add_subplot(111)
+        a2.plot(datta['wn'], datta['r'][k])
+        a2.set_title('pixel linha %d, coluna %d' % (lin, col))
+        a2.set_xlabel('numero de onda (cm-1)')
+        a2.invert_xaxis()
+        f2.canvas.draw_idle()
+        f2.show()
+        print(lin, col)
+
+    # guarda a referencia na figura para o callback nao ser coletado
+    fig._hsp_click_cid = fig.canvas.mpl_connect('button_press_event', _on_click)
     plt.show()
 
 
