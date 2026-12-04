@@ -430,8 +430,19 @@ def age(path):
         log      — str: mensagem de log inicial
     '''
     # Determina as dimensões do mosaico a partir dos nomes dos arquivos .dmd
+    # aceita tanto um prefixo ('B7/B7') quanto uma pasta ('B7');
+    # extensoes casadas sem diferenciar maiusculas (ex.: 'b7.dmt')
+    pattern = os.path.join(path, '*') if os.path.isdir(path) else path + '*'
+    candidates = glob.glob(pattern)
+    dmd_files = sorted(f for f in candidates if f.lower().endswith('.dmd'))
+    dmt_files = [f for f in candidates if f.lower().endswith('.dmt')]
+    if not dmd_files:
+        raise FileNotFoundError('nenhum arquivo .dmd encontrado em: ' + path)
+    if not dmt_files:
+        raise FileNotFoundError('nenhum arquivo .dmt encontrado em: ' + path)
+
     dx_list, dy_list = [], []
-    for fname in glob.glob(path + '*.dmd'):
+    for fname in dmd_files:
         # Extrai índices XXXX e YYYY do final do nome do arquivo
         parts = fname[-13:-4].split('_')
         dx_list.append(int(parts[0]))
@@ -448,7 +459,7 @@ def age(path):
     }
 
     # Lê metadados espectrais do arquivo .dmt
-    arq_dmt = glob.glob(path + '*.dmt')[0]
+    arq_dmt = dmt_files[0]
     tmp_i4  = np.fromfile(arq_dmt, dtype='i4')
     npoints = tmp_i4[559]       # número de pontos espectrais
     start   = tmp_i4[557]       # índice do número de onda inicial
@@ -464,7 +475,7 @@ def age(path):
     r = np.zeros((int(32 * dx), int(32 * dy), int(npoints)), dtype='float32')
 
     # Lê e posiciona cada tile no array global
-    for fname in glob.glob(path + '*.dmd'):
+    for fname in dmd_files:
         y    = int(fname[-8:-4])    # índice do tile na direção y (colunas)
         x    = int(fname[-13:-9])   # índice do tile na direção x (linhas)
         data = np.fromfile(fname, 'f4')[255:]   # pula os 255 floats de cabeçalho
@@ -750,8 +761,19 @@ def age(path):
     Le um mosaico Agilent a partir de arquivos .dmd e .dmt.
     Sem alteracoes em relacao ao hsp_2024 — I/O bound, mantido em numpy.
     '''
+    # aceita tanto um prefixo ('B7/B7') quanto uma pasta ('B7');
+    # extensoes casadas sem diferenciar maiusculas (ex.: 'b7.dmt')
+    pattern = os.path.join(path, '*') if os.path.isdir(path) else path + '*'
+    candidates = glob.glob(pattern)
+    dmd_files = sorted(f for f in candidates if f.lower().endswith('.dmd'))
+    dmt_files = [f for f in candidates if f.lower().endswith('.dmt')]
+    if not dmd_files:
+        raise FileNotFoundError('nenhum arquivo .dmd encontrado em: ' + path)
+    if not dmt_files:
+        raise FileNotFoundError('nenhum arquivo .dmt encontrado em: ' + path)
+
     dx_list, dy_list = [], []
-    for fname in glob.glob(path + '*.dmd'):
+    for fname in dmd_files:
         parts = fname[-13:-4].split('_')
         dx_list.append(int(parts[0]))
         dy_list.append(int(parts[1]))
@@ -765,7 +787,7 @@ def age(path):
     }
 
     # ler vetor de numeros de onda do .dmt
-    arq_dmt = glob.glob(path + '*.dmt')[0]
+    arq_dmt = dmt_files[0]
     tmp_i4  = np.fromfile(arq_dmt, dtype='i4')
     npoints = tmp_i4[559]
     start   = tmp_i4[557]
@@ -777,7 +799,7 @@ def age(path):
 
     # ler tiles .dmd
     r = np.zeros((int(32 * dx), int(32 * dy), int(npoints)), dtype='float32')
-    for fname in glob.glob(path + '*.dmd'):
+    for fname in dmd_files:
         y    = int(fname[-8:-4])
         x    = int(fname[-13:-9])
         data = np.fromfile(fname, 'f4')[255:]
